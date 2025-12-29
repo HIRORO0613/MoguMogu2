@@ -7,8 +7,6 @@ const getAiClient = () => {
   const apiKey = import.meta.env.VITE_API_KEY;
   if (!apiKey) {
     console.error("VITE_API_KEY is missing. Please set it in Vercel Environment Variables.");
-    // Return a dummy client or throw to prevent crash before call, but better to warn.
-    // Throwing here might crash the app on load if called immediately.
   }
   return new GoogleGenAI({ apiKey: apiKey || "" });
 };

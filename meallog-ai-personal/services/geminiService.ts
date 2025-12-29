@@ -3,11 +3,12 @@ import { SYSTEM_INSTRUCTION, MASCOT_INSTRUCTION } from "../constants";
 import { MealAnalysisResult, UserProfile, MealLog, WeightLog } from "../types";
 
 const getAiClient = () => {
-  const apiKey = process.env.API_KEY;
+  // Vite uses import.meta.env and requires VITE_ prefix
+  const apiKey = import.meta.env.VITE_API_KEY;
   if (!apiKey) {
-    throw new Error("API_KEY is missing from environment variables.");
+    console.error("VITE_API_KEY is missing. Please set it in Vercel Environment Variables.");
   }
-  return new GoogleGenAI({ apiKey });
+  return new GoogleGenAI({ apiKey: apiKey || "" });
 };
 
 // --- Meal Analysis ---

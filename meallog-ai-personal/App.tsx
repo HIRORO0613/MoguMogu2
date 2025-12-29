@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { getAdjustedDateLabel, MASCOT_NAME } from './constants';
 import { MealLog, WeightLog, AppView, DailySummary, MealAnalysisResult, UserProfile, ChatMessage, HistoryMode } from './types';
+// Ensure these imports point to 'gemini' and 'api'
 import { analyzeMeal, chatWithMascot, generateWeightAdvice } from './services/gemini';
 import { api } from './services/api';
 import { Button } from './components/Button';
